@@ -1,0 +1,45 @@
+<div class="min-h-screen bg-slate-50 py-10 px-4">
+  <div class="max-w-[600px] mx-auto bg-white p-8 rounded-[24px] shadow-sm border border-slate-100">
+    <h1 class="text-3xl font-extrabold text-slate-800 text-center mb-8">My Tasks 📝</h1>
+
+    <div class="flex gap-3 mb-8">
+      <input
+        [(ngModel)]="newTaskTitle"
+        (keyup.enter)="addTask()"
+        placeholder="เพิ่มงานใหม่..."
+        class="flex-1 px-5 py-3 border-2 border-slate-200 rounded-xl focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all"
+      />
+      <button
+        (click)="addTask()"
+        [disabled]="!newTaskTitle.trim()"
+        class="px-6 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white font-semibold rounded-xl transition-all active:scale-95"
+      >
+        เพิ่ม
+      </button>
+    </div>
+
+    <div class="space-y-3">
+      @for (item of todoList$ | async; track item.id) {
+        <div
+          class="flex justify-between items-center p-4 bg-slate-50 border border-slate-100 rounded-2xl hover:border-slate-300 hover:bg-white transition-all group"
+          [class.opacity-50]="item.completed"
+        >
+          <span [class.line-through]="item.completed" class="font-medium text-slate-700">
+            {{ item.task }}
+          </span>
+
+          <button
+            (click)="deleteTask(item.id)"
+            class="px-4 py-2 bg-red-50 text-red-600 text-sm font-bold rounded-lg hover:bg-red-600 hover:text-white transition-all"
+          >
+            ลบ
+          </button>
+        </div>
+      } @empty {
+        <div class="text-center py-10 border-2 border-dashed border-slate-200 rounded-2xl">
+          <p class="text-slate-400 italic">ยังไม่มีรายการงาน...</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>
